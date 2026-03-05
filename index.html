@@ -232,14 +232,16 @@ function pickN() { return Math.floor(Math.random() * 9) + 1; }
 function setProblem(n) {
   currentN = n;
   img.src = IMG[n];
-  ans.textContent = String(10 - n);
-  ans.classList.remove("show");
+  ans.classList.remove("show");      // ← 先に隠す
+  ans.textContent = String(10 - n);  // ← あとで数字を更新
 }
 
 function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 async function nextProblem() {
   btn.disabled = true;
+  ans.classList.remove("show");
+  ans.style.visibility = "hidden";
   overlay.classList.add("show");
   dealSfx();
 
@@ -254,6 +256,7 @@ async function nextProblem() {
   await wait(280);
 
   overlay.classList.remove("show");
+  ans.style.visibility = "visible";
 
   mode = "show";
   btn.textContent = "こたえ";
@@ -262,6 +265,7 @@ async function nextProblem() {
 
 function showAnswer() {
   chime();
+  ans.style.visibility = "visible";
   ans.classList.add("show");
   mode = "next";
   btn.textContent = "つぎ";
